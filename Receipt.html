@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="index.css">
+<title>Receipt</title>
+
+<script>
+function loadReceipt() {
+  let plate = localStorage.getItem("plateNumber");
+  let slot = localStorage.getItem("slot");
+  let method = localStorage.getItem("paymentMethod");
+  let fee = localStorage.getItem("fee");
+
+  document.getElementById("plate").textContent = plate;
+  document.getElementById("slot").textContent = slot;
+  document.getElementById("method").textContent = method;
+  document.getElementById("fee").textContent = "₱" + fee;
+
+  let date = new Date();
+  document.getElementById("date").textContent = date.toLocaleString();
+}
+
+function finish() {
+  localStorage.clear();
+  window.location.href = "index.html";
+}
+</script>
+
+<style>
+
+  body{
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center; /* horizontal */
+    align-items: center;     /* vertical */
+}
+
+.receipt-box {
+    width: 360px;
+    background: rgba(255, 255, 255, 0.774);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    font-family: 'Courier New', monospace;
+   
+}
+
+.receipt-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.receipt-line {
+    border-top: 2px dashed black;
+    margin: 15px 0;
+}
+
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 8px 0;
+    font-size: 16px;
+}
+
+.total {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.center-text {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.done-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    font-size: 18px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.done-btn:hover {
+    background-color: #218838;
+}
+</style>
+
+</head>
+
+<body class="body" onload="loadReceipt()">
+
+<div class="receipt-box">
+
+  <div class="receipt-title">PARK ASSIST</div>
+  <div class="center-text">Parking Receipt</div>
+
+  <div class="receipt-line"></div>
+
+  <div class="receipt-row">
+    <span>Plate:</span>
+    <span id="plate"></span>
+  </div>
+
+  <div class="receipt-row">
+    <span>Slot:</span>
+    <span id="slot"></span>
+  </div>
+
+  <div class="receipt-row">
+    <span>Payment:</span>
+    <span id="method"></span>
+  </div>
+
+  <div class="receipt-row">
+    <span>Date:</span>
+    <span id="date"></span>
+  </div>
+
+  <div class="receipt-line"></div>
+
+  <div class="receipt-row total">
+    <span>TOTAL</span>
+    <span id="fee"></span>
+  </div>
+
+  <div class="receipt-line"></div>
+
+  <div class="center-text">
+    Thank you for using Park Assist
+  </div>
+
+  <button class="done-btn" onclick="finish()">Done</button>
+
+</div>
+
+</body>
+</html>

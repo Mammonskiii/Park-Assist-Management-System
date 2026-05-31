@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="index.css">
+<title>Cash Payment</title>
+
+<script>
+function loadInfo() {
+  let fee = localStorage.getItem("fee");
+  document.getElementById("fee").textContent = "₱" + fee;
+}
+
+async function confirmCash() {
+  let transactionId = localStorage.getItem("transactionId");
+
+  if (!transactionId) {
+    alert("Transaction ID not found!");
+    return;
+  }
+
+  try {
+    const response = await fetch('http://localhost:3000/api/complete-payment', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        transactionID: parseInt(transactionId),
+        paymentMethod: 'Cash'
+      })
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+      window.location.href = "receipt.html";
+    } else {
+      alert("Payment processing failed: " + data.message);
+    }
+  } catch (error) {
+    console.error("Error saving payment:", error);
+    alert("Could not connect to the server to process payment.");
+  }
+}
+</script>
+
+</head>
+
+<body class="body" onload="loadInfo()">
+
+<div class="cash-box">
+
+  <div class="cash-title">Cash Payment</div>
+  <div class="cash-sub">Insert Cash into Machine</div>
+
+  <div class="cash-info">
+    <div class="cash-row">
+      <span>Amount Due:</span>
+      <span id="fee"></span>
+    </div>
+  </div>
+
+  <div class="cash-line"></div>
+
+  <div class="cash-slot">
+    💵
+  </div>
+
+  <div class="cash-instruction">
+    Insert bills into the slot above
+  </div>
+
+  <button class="cash-btn" onclick="confirmCash()">Cash Inserted</button>
+
+</div>
+
+</body>
+</html>

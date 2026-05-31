@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+index.css
+<title>Enter PIN</title>
+
+<script>
+function addNumber(num) {
+  let input = document.getElementById("pin");
+  if (input.value.length < 4) {
+    input.value += "•";
+    let realPin = localStorage.getItem("tempPin") || "";
+    localStorage.setItem("tempPin", realPin + num);
+  }
+}
+
+function deleteNumber() {
+  let input = document.getElementById("pin");
+  let realPin = localStorage.getItem("tempPin") || "";
+
+  input.value = input.value.slice(0, -1);
+  localStorage.setItem("tempPin", realPin.slice(0, -1));
+}
+
+async function submitPin() {
+  let realPin = localStorage.getItem("tempPin") || "";
+
+  if (realPin.length !== 4) {
+    alert("Enter 4-digit PIN");
+    return;
+  }
+
+  let transactionId = localStorage.getItem("transactionId");
+  if (!transactionId) {
+    alert("Transaction ID not found!");
+    return;
+  }
+
+  try {
+    const response = await fetch('http://localhost:3000/api/complete-payment', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        transactionID: parseInt(transactionId),
+        paymentMethod: 'Card'
+      })
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+      localStorage.removeItem("tempPin");
+      window.location.href = "receipt.html";
+    } else {
+      alert("Payment processing failed: " + data.message);
+    }
+  } catch (error) {
+    console.error("Error saving payment:", error);
+    alert("Could not connect to the server.");
+  }
+}
+</script>
+
+<style>
+
+body{
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+
+    background: url("park.avif") no-repeat center center/cover;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Times New Roman;
+}
+
+.pin-box {
+    width: 360px;
+    margin: 50px auto;
+    background: rgba(255, 255, 255, 0.774);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    text-align: center;
+}
+
+.pin-title {
+    font-size: 40px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  
+}
+
+.pin-subtitle {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.pin-input {
+    width: 200px;
+    height: 50px;
+    font-size: 30px;
+    text-align: center;
+    letter-spacing: 15px;
+    margin-bottom: 20px;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+}
+
+.pin-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 80px);
+    gap: 10px;
+    justify-content: center;
+}
+
+.pin-pad button {
+    height: 70px;
+    font-size: 25px;
+    border-radius: 10px;
+    border: none;
+    background-color: #1976d2;
+    color: white;
+    cursor: pointer;
+    transition: 0.15s;
+     font-family: Times New Roman;
+}
+
+.pin-pad button:hover {
+    background-color: #0d47a1;
+}
+
+.pin-pad button:active {
+    transform: scale(0.9);
+}
+
+.ok-btn {
+    background-color: #28a745;
+}
+
+.ok-btn:hover {
+    background-color: #218838;
+}
+
+.del-btn {
+    background-color: #d32f2f;
+}
+
+.del-btn:hover {
+    background-color: #9a0007;
+}
+
+.pin-footer {
+    margin-top: 15px;
+    font-size: 14px;
+    color: gray;
+}
+</style>
+
+</head>
+
+<body class="body">
+
+<div class="pin-box">
+
+  <div class="pin-title">Enter PIN</div>
+  <div class="pin-subtitle">Please enter your 4-digit PIN</div>
+
+  <input type="password" id="pin" class="pin-input" readonly>
+
+  <div class="pin-pad">
+    <button onclick="addNumber('1')">1</button>
+    <button onclick="addNumber('2')">2</button>
+    <button onclick="addNumber('3')">3</button>
+
+    <button onclick="addNumber('4')">4</button>
+    <button onclick="addNumber('5')">5</button>
+    <button onclick="addNumber('6')">6</button>
+
+    <button onclick="addNumber('7')">7</button>
+    <button onclick="addNumber('8')">8</button>
+    <button onclick="addNumber('9')">9</button>
+
+    <button class="del-btn" onclick="deleteNumber()">⌫</button>
+    <button onclick="addNumber('0')">0</button>
+    <button class="ok-btn" onclick="submitPin()">OK</button>
+  </div>
+
+  <div class="pin-footer">Secure Payment</div>
+
+</div>
+
+</body>
+</html>
+``

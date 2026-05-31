@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<link rel="stylesheet" type="text/css" href="index.css">
+<title>Card Payment</title>
+</head>
+
+<title>Card Payment</title>
+
+<script>
+function loadInfo() {
+  let fee = localStorage.getItem("fee");
+  document.getElementById("fee").textContent = "₱" + fee;
+}
+
+function confirmCard() {
+  window.location.href = "pin.html";
+}
+</script>
+
+</head>
+
+<body class="body" onload="loadInfo()">
+
+<div class="card-box">
+
+  <div class="card-title">Card Payment</div>
+  <div class="card-sub">Insert or Tap Your Card</div>
+
+  <div class="card-info">
+    <div class="card-row">
+      <span>Amount Due:</span>
+      <span id="fee"></span>
+    </div>
+  </div>
+
+  <div class="card-line"></div>
+
+  <div class="card-slot">
+    💳
+  </div>
+
+  <div class="card-instruction">
+    Insert or tap your card on the reader
+  </div>
+
+  <button class="card-btn" onclick="confirmCard()">Card Inserted</button>
+
+</div>
+
+</body>
+</html>

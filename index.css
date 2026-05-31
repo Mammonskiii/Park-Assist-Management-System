@@ -1,0 +1,445 @@
+.custom-input{
+
+  width: 700px;
+  height: 100px;
+  padding-left: 50px;
+  padding-right: 50px;
+  font-size: 40px;
+   font-family: 'Courier New', monospace;
+}
+
+body{
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: url("park.avif") no-repeat center center/cover;
+    position: relative;
+    overflow: hidden;
+    font-family: Times New Roman;
+}
+
+
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    background-color: white;
+}
+
+.title {
+    font-size: 50px;
+    margin-bottom: 10px;
+    font-family: Times New Roman;
+}
+
+.subtitle {
+    font-size: 25px;
+}
+
+.custom-input {
+    width: 400px;
+    height: 50px;
+    font-size: 26px;
+    text-align: center;
+    margin-top: 10px;
+}
+
+
+.actions {
+    margin: 10px;
+}
+
+.actions button {
+    padding: 10px 20px;
+    font-size: 18px;
+    margin: 5px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background-color: #397e49;
+    color: white;
+}
+
+.actions button:hover {
+    background-color: #165e25;
+}
+
+
+
+.keyboard {
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: repeat(7, 60px);
+    gap: 12px;
+    justify-content: center;
+}
+
+.keyboard button {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+    background-color: #3670aa;
+    color: white;
+    cursor: pointer;
+    transition: 0.15s;
+    font-family: Times New Roman;
+}
+
+.keyboard button:hover {
+    background-color: #0d47a1;
+}
+
+.keyboard button:active {
+    transform: scale(0.9);
+}
+
+.delete {
+    background-color: #d32f2f;
+}
+
+.delete:hover {
+    background-color: #9a0007;
+}
+.pay-btn {
+    padding: 15px 40px;
+    font-size: 20px;
+    border-radius: 10px;
+    border: none;
+    background-color: #28a745;
+    color: white;
+    cursor: pointer;
+    margin-top: 20px;
+    font-family: Times New Roman;
+}
+
+.pay-btn:hover {
+    background-color: #218838;
+}
+button {
+    padding: 12px 25px;
+    margin: 5px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+    background-color: #28a745;
+    color: white;
+    cursor: pointer;
+    font-family: Times New Roman;
+}
+
+button:hover {
+    background-color: #218838;
+}
+.main-box {
+    width: 900px;
+    margin: 60px auto;
+    background: rgba(255, 255, 255, 0.781);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.719);
+    text-align: center;
+}
+
+.main-title {
+    font-size: 48px;
+    font-weight: bold;
+    font-family: Times New Roman;
+}
+
+.main-sub {
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+.custom-input {
+    width: 450px;
+    height: 70px;
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 20px;
+    border: 3px solid #ccc;
+    border-radius: 12px;
+}
+
+
+.actions {
+    margin-bottom: 25px;
+}
+
+.actions button {
+    padding: 15px 40px;
+    margin: 10px;
+    font-size: 20px;
+    border-radius: 12px;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.submit-btn {
+    background-color: #28a745;
+}
+
+.clear-btn {
+    background-color: #dc3545;
+}
+
+
+.keyboard {
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(7, 80px);
+    gap: 15px;
+    justify-content: center;
+}
+
+.keyboard button {
+    width: 80px;
+    height: 80px;
+    font-size: 22px;
+    border-radius: 12px;
+    border: none;
+    background-color: #727a83f6;
+    color: white;
+    cursor: pointer;
+}
+
+.keyboard button:hover {
+    background-color: #3a475a;
+}
+
+.keyboard button:active {
+    transform: scale(0.9);
+}
+
+.delete {
+    background-color: #863333;
+}
+.gcash-box {
+    
+    width: 900px;
+    margin: 60px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    text-align: center;
+    font-family: Arial;
+}
+
+.gcash-title {
+    font-size: 40px;
+    font-weight: bold;
+    color: #007dff;
+    
+}
+
+.gcash-sub {
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+
+.gcash-info {
+    margin-bottom: 20px;
+}
+
+.gcash-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 22px;
+    margin: 8px 0;
+}
+
+.gcash-line {
+    border-top: 3px dashed black;
+    margin: 20px 0;
+}
+
+.qr-box {
+    margin: 30px 0;
+}
+
+.qr-box img {
+    width: 320px;
+    height: 320px;
+    border: 8px solid #007dff;
+    border-radius: 15px;
+}
+
+.scan-text {
+    font-size: 18px;
+    margin-top: 10px;
+    color: gray;
+}
+
+.confirm-btn {
+    width: 100%;
+    padding: 18px;
+    font-size: 22px;
+    margin-top: 20px;
+    background-color: #007dff;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.confirm-btn:hover {
+    background-color: #005ecb;
+}
+
+body{
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.cash-box {
+    width: 900px;
+    margin: 60px auto;
+    background:  rgba(255, 255, 255, 0.774);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+.cash-title {
+    font-size: 40px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.cash-sub {
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+
+.cash-info {
+    margin-bottom: 20px;
+}
+
+.cash-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 24px;
+}
+
+.cash-line {
+    border-top: 3px dashed black;
+    margin: 20px 0;
+}
+
+.cash-slot {
+    width: 300px;
+    height: 120px;
+    margin: 30px auto;
+    background: #222;
+    border-radius: 10px;
+    color: white;
+    font-size: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cash-instruction {
+    font-size: 18px;
+    color: gray;
+    margin-top: 10px;
+}
+
+.cash-btn {
+    width: 100%;
+    padding: 18px;
+    font-size: 22px;
+    margin-top: 25px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.cash-btn:hover {
+    background-color: #218838;
+}
+.card-box {
+    width: 900px;
+    margin: 60px auto;
+    background:  rgba(255, 255, 255, 0.774);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+.card-title {
+    font-size: 40px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.card-sub {
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+
+.card-info {
+    margin-bottom: 20px;
+}
+
+.card-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 24px;
+}
+
+.card-line {
+    border-top: 3px dashed black;
+    margin: 20px 0;
+}
+
+.card-slot {
+    width: 300px;
+    height: 120px;
+    margin: 30px auto;
+    background: #222;
+    border-radius: 10px;
+    color: white;
+    font-size: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-instruction {
+    font-size: 18px;
+    color: gray;
+    margin-top: 10px;
+}
+
+.card-btn {
+    width: 100%;
+    padding: 18px;
+    font-size: 22px;
+    margin-top: 25px;
+    background-color: #6f42c1;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.card-btn:hover {
+    background-color: #5936a3;
+}
+

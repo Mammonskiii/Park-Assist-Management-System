@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="index.css">
+<title>Park Assist</title>
+
+
+
+<script>
+  function addCharacter(char) {
+    document.getElementById("fname").value += char;
+  }
+
+  function deleteCharacter() {
+    let input = document.getElementById("fname");
+    input.value = input.value.slice(0, -1);
+  }
+
+  function clearInput() {
+    document.getElementById("fname").value = "";
+  }
+
+async function submitPlate() {
+  let input = document.getElementById("fname").value.trim();
+
+  if (input === "") {
+    alert("Please enter a license plate!");
+    return;
+  }
+
+  try {
+    // Step 1 — Insert Vehicle
+    const vehicleRes = await fetch('http://localhost:3000/api/vehicles', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ licensePlate: input })
+    });
+    const vehicleData = await vehicleRes.json();
+
+    if (!vehicleData.success) {
+      alert("Failed to register vehicle: " + vehicleData.message);
+      return;
+    }
+
+    // Step 2 — Insert Slot (With automatic retry loop if slot is full)
+    let slotData = { success: false };
+    let slotNumber = "";
+    let attempts = 0;
+    const maxAttempts = 30; 
+
+    while (!slotData.success && attempts < maxAttempts) {
+      slotNumber = "Slot " + Math.floor(Math.random() * 20 + 1);
+      
+      const slotRes = await fetch('http://localhost:3000/api/slots', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slotNumber: slotNumber })
+      });
+      
+      slotData = await slotRes.json();
+      attempts++;
+    }
+
+    if (!slotData.success) {
+      alert("Failed to assign slot: " + (slotData.message || "The parking lot might be completely full!"));
+      return;
+    }
+
+    // Step 3 — Insert Transaction
+    const transRes = await fetch('http://localhost:3000/api/transactions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        vehicleID: vehicleData.vehicleID,
+        slotID: slotData.slotID,
+        totalAmount: 50.00
+      })
+    });
+    const transData = await transRes.json();
+
+    if (!transData.success) {
+      alert("Failed to create transaction: " + transData.message);
+      return;
+    }
+
+    // Step 4 — Save to localStorage and redirect
+    localStorage.setItem("plateNumber", input);
+    localStorage.setItem("slot", slotNumber);
+    localStorage.setItem("fee", "50");
+    localStorage.setItem("startTime", new Date().getTime());
+
+    window.location.href = "Payment.html";
+
+  } catch (err) {
+    console.error("Error:", err);
+    alert("Server error! Make sure node server.js is running.");
+  }
+}
+</script>
+
+</head>
+
+<body class="body">
+
+ 
+
+<div class="main-box">
+
+  <div class="main-title">PARK ASSIST</div>
+  <div class="main-sub">Enter License Plate Number</div>
+
+  <input class="custom-input" type="text" id="fname" readonly>
+
+  <div class="actions">
+    <button class="submit-btn" onclick="submitPlate()">Submit</button>
+    <button class="clear-btn" onclick="clearInput()">Clear</button>
+  </div>
+
+  <div class="keyboard">
+    
+    
+
+    <button onclick="addCharacter('Q')">Q</button>
+    <button onclick="addCharacter('W')">W</button>
+    <button onclick="addCharacter('E')">E</button>
+    <button onclick="addCharacter('R')">R</button>
+    <button onclick="addCharacter('T')">T</button>
+    <button onclick="addCharacter('Y')">Y</button>
+    <button onclick="addCharacter('U')">U</button>
+    <button onclick="addCharacter('I')">I</button>
+    <button onclick="addCharacter('O')">O</button>
+    <button onclick="addCharacter('P')">P</button>
+
+    <button onclick="addCharacter('A')">A</button>
+    <button onclick="addCharacter('S')">S</button>
+    <button onclick="addCharacter('D')">D</button>
+    <button onclick="addCharacter('F')">F</button>
+    <button onclick="addCharacter('G')">G</button>
+    <button onclick="addCharacter('H')">H</button>
+    <button onclick="addCharacter('J')">J</button>
+
+    <button onclick="addCharacter('K')">K</button>
+    <button onclick="addCharacter('L')">L</button>
+    <button onclick="addCharacter('Z')">Z</button>
+    <button onclick="addCharacter('X')">X</button>
+    <button onclick="addCharacter('C')">C</button>
+    <button onclick="addCharacter('V')">V</button>
+    <button onclick="addCharacter('B')">B</button>
+
+    <button onclick="addCharacter('N')">N</button>
+    <button onclick="addCharacter('M')">M</button>
+    
+
+    <button onclick="addCharacter('1')">1</button>
+    <button onclick="addCharacter('2')">2</button>
+    <button onclick="addCharacter('3')">3</button>
+    <button onclick="addCharacter('4')">4</button>
+    <button onclick="addCharacter('5')">5</button>
+    <button onclick="addCharacter('6')">6</button>
+    <button onclick="addCharacter('7')">7</button>
+    <button onclick="addCharacter('8')">8</button>
+    <button onclick="addCharacter('9')">9</button>
+    <button onclick="addCharacter('0')">0</button>
+
+    <button onclick="addCharacter('-')">-</button>
+    <button class="delete" onclick="deleteCharacter()">⌫</button>
+  </div>
+
+</div>
+
+</body>
+</html>
